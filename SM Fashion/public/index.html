@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SM Fashion | Luxury Online Boutique</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Home specific styles */
+    .hero {
+      height: 80vh;
+      background: 
+        linear-gradient(to right, transparent 33.2%, rgba(255,255,255,0.7) 33.2%, rgba(255,255,255,0.7) 33.4%, transparent 33.4%, transparent 66.6%, rgba(255,255,255,0.7) 66.6%, rgba(255,255,255,0.7) 66.8%, transparent 66.8%),
+        linear-gradient(rgba(122, 0, 22, 0.4), rgba(0, 0, 0, 0.7)),
+        url('/uploads/cat_saree.png') left center/33.34% 100% no-repeat,
+        url('/uploads/cat_salwars.png') center center/33.34% 100% no-repeat,
+        url('/uploads/cat_nightwear.png') right center/33.34% 100% no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--color-white);
+    }
+    
+    .hero-content h1 {
+      color: var(--color-white);
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0px 4px 15px rgba(235, 177, 33, 0.6);
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    
+    .hero-content p {
+      color: var(--color-white);
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .category-card {
+      position: relative;
+      height: 400px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .category-card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 2rem;
+    }
+    
+    .category-overlay h3 {
+      color: var(--color-white);
+      font-size: 2rem;
+      margin: 0;
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container" style="display: flex; justify-content: space-between; align-items: center;">
+      <a href="/" class="logo" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+        <img src="/uploads/logo.png" alt="Logo" style="height: 40px; width: 40px; object-fit: contain; border-radius: 50%;">
+        <span style="display:inline-block;">SM FASHION</span>
+      </a>
+      
+      <ul class="nav-links" id="navLinks" style="display: flex; align-items: center; gap: 1.5rem;">
+        <li>
+          <form action="/products.html" method="GET" style="display: flex; width: 350px;">
+            <select name="category" style="padding: 0.4rem; background: var(--color-cream-dark); border: 1px solid #ccc; border-right: none; outline: none; border-radius: 4px 0 0 4px; font-size: 0.9rem;">
+              <option value="">All Categories</option>
+              <option value="Saree">Sarees</option>
+              <option value="Salwars">Salwars</option>
+              <option value="Nightwear">Nightwear</option>
+            </select>
+            <input type="text" name="search" placeholder="Search..." style="flex: 1; padding: 0.4rem; border: 1px solid #ccc; outline: none; font-size: 0.9rem;">
+            <button type="submit" style="padding: 0.4rem 0.8rem; background: var(--color-gold); color: white; border: 1px solid var(--color-gold); cursor: pointer; border-radius: 0 4px 4px 0;"><i class="fas fa-search"></i></button>
+          </form>
+        </li>
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/products.html">Shop</a></li>
+        <li id="authLink"><a href="/login.html">Login</a></li>
+        <li>
+          <a href="/cart.html" class="cart-icon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Elegance Redefined</h1>
+      <p>Discover our exclusive luxury collection of Sarees, Salwars, and Nightwear</p>
+      <a href="/products.html" class="btn btn-primary">Shop Collection</a>
+    </div>
+  </header>
+
+  <!-- Categories -->
+  <section class="container mb-3">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="categories">
+      <div class="category-card" onclick="window.location.href='/products.html?category=Saree'">
+        <img src="/uploads/cat_saree.png" alt="Saree">
+        <div class="category-overlay">
+          <h3>Saree</h3>
+        </div>
+      </div>
+      <div class="category-card" onclick="window.location.href='/products.html?category=Salwars'">
+        <img src="/uploads/cat_salwars.png" alt="Salwars">
+        <div class="category-overlay">
+          <h3>Salwars</h3>
+        </div>
+      </div>
+      <div class="category-card" onclick="window.location.href='/products.html?category=Nightwear'">
+        <img src="/uploads/cat_nightwear.png" alt="Nightwear">
+        <div class="category-overlay">
+          <h3>Nightwear</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Products -->
+  <section class="container mb-3">
+    <h2 class="section-title">Trending Now</h2>
+    <div class="products-grid" id="trendingProducts">
+      <!-- Products injected via JS -->
+      <div style="text-align:center; grid-column: 1 / -1;">Loading products...</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">SM FASHION</div>
+          <p>Premium boutique offering the finest collection of luxury ethnic wear and elegant nightwear.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/products.html">Shop All</a></li>
+            <li><a href="/products.html?category=Saree">Sarees</a></li>
+            <li><a href="/products.html?category=Salwars">Salwars</a></li>
+            <li><a href="/products.html?category=Nightwear">Nightwear</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/shipping.html">Shipping Policy</a></li>
+            <li><a href="/returns.html">Returns & Exchanges</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Connect</h4>
+          <ul style="display:flex; gap:1rem; font-size:1.5rem;">
+            <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+            <li><a href="#"><i class="fab fa-facebook"></i></a></li>
+            <li><a href="#"><i class="fab fa-pinterest"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 SM Fashion Boutique. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Fetch trending
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('/api/products?trending=true');
+        const products = await res.json();
+        const container = document.getElementById('trendingProducts');
+        
+        if (products.length === 0) {
+          container.innerHTML = '<p style="text-align:center; grid-column: 1 / -1;">No trending products found.</p>';
+          return;
+        }
+
+        container.innerHTML = products.slice(0, 4).map(p => `
+          <div class="product-card">
+            <img src="${p.image}" alt="${p.name}" class="product-image">
+            <div class="product-info">
+              <div class="product-category">${p.category}</div>
+              <h3 class="product-title">${p.name}</h3>
+              <div class="product-price">Rs. ${p.price}</div>
+              <button class="btn btn-outline" onclick="addToCart('${p._id}', '${p.name}', ${p.price}, '${p.image}')">Add to Cart</button>
+            </div>
+          </div>
+        `).join('');
+      } catch(e) {
+        console.error(e);
+      }
+    });
+  </script>
+</body>
+</html>

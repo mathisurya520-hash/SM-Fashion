@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Orders | SM Fashion Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .status-badge {
+      display: inline-block;
+      padding: 0.3rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .status-Pending { background: #fdf3e1; color: #f39c12; }
+    .status-Processing { background: #e3f2fd; color: #1976d2; }
+    .status-Shipped { background: #e1f5fe; color: #0288d1; }
+    .status-Delivered { background: #e8f5e9; color: #2e7d32; }
+    .status-Cancelled { background: #ffebee; color: #c62828; }
+  </style>
+</head>
+<body>
+
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="/" class="brand">SM FASHION</a>
+      <nav class="admin-nav">
+        <a href="/admin/dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="/admin/products.html"><i class="fas fa-box"></i> Products</a>
+        <a href="/admin/orders.html" class="active"><i class="fas fa-shopping-cart"></i> Orders</a>
+        <a href="#" onclick="logout(event)" style="margin-top: 2rem;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="admin-content">
+      <div class="admin-header">
+        <h2>Manage Orders</h2>
+      </div>
+
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Update Status</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <tr><td colspan="6">Loading...</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    const headers = { 'Authorization': `Bearer ${getToken()}`, 'Content-Type': 'application/json' };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const userInfo = getUserInfo();
+      if (!userInfo || !userInfo.isAdmin) {
+        window.location.href = '/login.html';
+        return;
+      }
+      fetchOrders();
+    });
+
+    async function fetchOrders() {
+      try {
+        const res = await fetch('/api/orders', { headers });
+        const orders = await res.json();
+        renderOrders(orders);
+      } catch(err) {
+        console.error(err);
+      }
+    }
+
+    function renderOrders(orders) {
+      const tbody = document.getElementById('ordersTableBody');
+      if (orders.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6">No orders found.</td></tr>';
+        return;
+      }
+      
+      const statuses = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
+
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td>${o._id}</td>
+          <td>${o.userId ? o.userId.name : 'Unknown User'}</td>
+          <td>${new Date(o.date).toLocaleDateString()}</td>
+          <td>Rs. ${o.totalAmount}</td>
+          <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+          <td>
+            <select class="form-control" style="width: auto; display: inline-block; padding: 0.3rem;" onchange="updateStatus('${o._id}', this.value)">
+              ${statuses.map(s => `<option value="${s}" ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function updateStatus(id, newStatus) {
+      if(confirm(`Are you sure you want to change the status to ${newStatus}?`)) {
+        try {
+          const res = await fetch(`/api/orders/${id}/status`, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify({ status: newStatus })
+          });
+          if(res.ok) {
+            fetchOrders();
+          } else {
+            alert('Error updating status');
+            fetchOrders(); // Refresh to revert visual change
+          }
+        } catch(e) {
+          console.error(e);
+          fetchOrders();
+        }
+      } else {
+        fetchOrders(); // Revert visual change if cancelled
+      }
+    }
+  </script>
+</body>
+</html>
